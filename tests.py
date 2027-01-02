@@ -157,6 +157,11 @@ class Misc(unittest.TestCase):
         data = {"foo": "bar", "baz": {"foo": "bar"}}
         self.assertEqual(toml.loads(toml.dumps(data)), Dotty(data))
 
+    def test_dump_and_load_escapes(self) -> None:
+        """Quotes, backslashes and newlines in strings survive a dump."""
+        data = {"path": "C:\\temp\\new", "quote": 'say "hi"', "lines": "a\nb\r\n"}
+        self.assertEqual(toml.loads(toml.dumps(data)), Dotty(data))
+
 
 if __name__ == "__main__":
     unittest.main()
