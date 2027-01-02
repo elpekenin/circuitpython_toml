@@ -669,10 +669,10 @@ def dumps(__data: Dotty | dict) -> str:
                 if isinstance(value, str):
                     # basic string: escape what would end or break it
                     escaped = (
-                        value.replace("\\", "\\\\")
-                        .replace('"', '\\"')
-                        .replace("\n", "\\n")
-                        .replace("\r", "\\r")
+                        value.replace("\\", r"\\")
+                        .replace('"', r"\"")
+                        .replace("\n", r"\n")
+                        .replace("\r", r"\r")
                     )
                     value_repr = f'"{escaped}"'
                 elif isinstance(value, bool):
